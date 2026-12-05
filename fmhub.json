@@ -1,7 +1,7 @@
 {
   "displayname": "Lezvie",
   "what": "An acid groovebox for the FM-1 with eight TR-909 drum tracks, two monophonic bass parts, and up to 32 steps per pattern. Pick from three recordings per drum, shape the mix with sidechain and RAT distortion, and perform with live filter controls, fills, and rolls.",
-  "author": "Sound Playground",
+  "author": "M_Bougrimoff",
   "kinds": [
     "groove"
   ],
@@ -10,5 +10,5 @@
   ],
   "image": "docs/card.png",
   "cheat": "https://github.com/MaxMaximoff/lezvie#controls-and-modes",
-  "sounds": "licensed: TR-909 JGB recordings by Janne G:son Berg, edited by altemark, CC BY 4.0. Original starter project by Sound Playground."
+  "sounds": "licensed: TR-909 JGB recordings by Janne G:son Berg, edited by altemark, CC BY 4.0. Original starter project by M_Bougrimoff."
 }
