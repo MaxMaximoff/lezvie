@@ -1,0 +1,52 @@
+# Host standalone voice: F2, legato to C3, then back to F2.
+200 keys 0x1
+650 keys 0x81
+740 shot
+850 keys 0x1
+1150 keys 0
+# Same MIDI note from separate inputs. One Note Off must leave the other held.
+1450 midi 0x90 36 100
+1750 trs 0x90 36 116
+2050 midi 0x80 36 0
+2280 trs 0xb0 123 0
+# Channel 2. Ignore channel 1, play channel 2, release with velocity zero.
+2580 enc 6 2
+2650 midi 0x90 36 125
+2850 midi 0x91 36 125
+3350 midi 0x91 36 0
+# Pulse, four knobs, local accent and an octave change with a key held.
+3500 btn 2
+3500 enc 2 18
+3500 enc 3 -32
+3500 enc 4 -48
+3500 enc 5 60
+3500 btn 13
+3700 keys 0x1
+3950 shot
+4100 btn 1
+4250 enc 6 1
+4450 keys 0
+6750 shot
+# VOICE: widen the pulse and retune a held note by an octave.
+7000 btn 6
+7000 enc 2 17
+7000 enc 3 48
+7000 enc 4 25
+7000 enc 5 -30
+7200 keys 0x1
+7700 shot
+7900 enc 3 -48
+8350 keys 0
+# LFO: route to VCA, set 150 BPM and switch glide to tempo sync.
+8600 btn 5
+8600 enc 0 30
+8600 enc 2 3
+8600 enc 3 4
+8600 enc 4 100
+8600 enc 5 20
+8950 btn 11
+9100 keys 0x1
+9300 shot
+9450 keys 0
+12600 shot
+12800 end

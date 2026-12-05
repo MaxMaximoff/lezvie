@@ -1,0 +1,101 @@
+# HOME, SEQ and the track selector for the current pattern.
+40 shot
+100 btn 11
+150 shot
+200 btn 6
+250 shot
+300 keys 0x2
+330 keys 0
+350 enc 0 1
+375 enc 1 1
+420 shot
+# Tap SN step 05, then hold it and reduce its velocity and chance.
+500 keys 0x80
+530 keys 0
+580 keys 0x80
+640 enc 2 -4
+645 btndown 5
+650 enc 2 -2
+655 btnup 5
+660 enc 5 -2
+700 shot
+760 keys 0
+# ACID A, step 05: tap C#3, release it, then use K1 to set C3.
+820 keys 0x8
+850 keys 0
+900 shot
+960 keys 0x80
+990 keys 0x180
+1030 keys 0x80
+1060 shot
+1080 enc 2 -1
+1100 enc 5 5
+1150 shot
+1200 keys 0
+# Pitch C3 on the neighboring step gives a same-pitch tie.
+1250 keys 0x200
+1290 keys 0x280
+1320 keys 0x200
+1360 keys 0
+1400 keys 0x80
+1610 shot
+1640 keys 0
+# Filter on A, switch to B, then use SELECT to reach VOICE.
+1710 btn 6
+1760 enc 2 2
+1820 shot
+1890 keys 0x20
+1920 keys 0
+1940 enc 0 1
+1960 enc 1 -1
+2010 shot
+# ENV opens PERF. Adjust the filter of each bass.
+2020 btn 4
+2050 shot
+2060 enc 2 -7
+2070 enc 5 -11
+2080 btndown 5
+2085 enc 5 1
+2090 btnup 5
+# Start playback, queue P02 with a white key, then let the first pattern complete.
+2100 btn 12
+2400 shot
+2410 keys 0x4
+2430 keys 0
+2440 shot
+# Tap OP4 for FILL and hold OP5 for ROLL.
+2500 keys 0x100
+2530 keys 0
+2560 shot
+2600 keys 0x400
+2740 shot
+2940 keys 0
+3770 shot
+4300 shot
+# Mute drums in MIX, adjust the levels and sidechain, unmute and save after stop.
+4450 btn 7
+4500 keys 0x2
+4540 keys 0
+4560 enc 2 -1
+4570 enc 3 -2
+4580 enc 4 -3
+4600 enc 5 5
+4650 shot
+4730 keys 0x2
+4770 keys 0
+# FX: enable the project RAT and set three separate pattern sends.
+4800 btn 2
+4820 enc 2 2
+4830 enc 3 2
+4840 enc 4 3
+4850 enc 5 1
+4870 shot
+4900 btn 7
+4920 enc 2 2
+4930 enc 3 12
+4940 enc 4 7
+4970 shot
+5100 btn 12
+5200 btn 9
+5800 shot
+6000 end
