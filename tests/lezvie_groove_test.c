@@ -400,11 +400,16 @@ static void drum_locks(void)
     assert(memcmp(dry, wet, sizeof dry));
 }
 
-static void empty_project_storage(void)
+static void starter_project_storage(void)
 {
     load_groove();
-    assert(valid_bank(&groove_edit.bank) && !groove_edit.bank.occupied);
-    assert(groove_edit.bank.bpm == 120 && !project_catalog[0].present);
+    assert(valid_bank(&groove_edit.bank) && groove_edit.bank.occupied == STARTER_OCCUPIED);
+    assert(groove_edit.bank.bpm == STARTER_BPM && !project_catalog[0].present);
+    assert(!memcmp(&groove_edit.bank.rat, &starter_rat, sizeof starter_rat));
+    for (uint32_t i = 0; i < sizeof starter_patterns / sizeof starter_patterns[0]; ++i) {
+        uint32_t slot = starter_patterns[i].slot;
+        assert(!memcmp(&groove_edit.bank.pattern[slot], &starter_patterns[i].pattern, sizeof(groove_pattern_t)));
+    }
 
     groove_edit.bank.bpm = 145;
     groove_edit.bank.occupied = 1u;
@@ -421,13 +426,13 @@ static void empty_project_storage(void)
     load_groove();
     assert(project_catalog[0].present && !groove_edit.bank.occupied && groove_edit.bank.bpm == 120);
     memset(host_slot, 0, sizeof host_slot);
-    puts("Lezvie Project 1: empty on first boot, save and clear survive restart OK");
+    puts("Lezvie Project 1: starter on first boot, save and clear survive restart OK");
 }
 
 static void bank_storage(void)
 {
     load_groove();
-    assert(valid_bank(&groove_edit.bank) && !groove_edit.bank.occupied);
+    assert(valid_bank(&groove_edit.bank));
     groove_bank_v1_t old = {.version = 1, .generation = 7, .occupied = 11, .bpm = 127};
     for (uint32_t slot = 0; slot < GROOVE_PATTERNS; ++slot)
         memcpy(&old.pattern[slot], &groove_edit.bank.pattern[slot], sizeof old.pattern[slot]);
@@ -1018,7 +1023,7 @@ int main(void)
     rat_extremes();
     sidechain();
     performance_audio();
-    empty_project_storage();
+    starter_project_storage();
     bank_storage();
     panel_navigation();
     pattern_commands();
