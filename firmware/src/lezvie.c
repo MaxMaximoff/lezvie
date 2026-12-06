@@ -4,7 +4,6 @@ static void app_idle(void);
 #define LCD_IDLE app_idle
 #include "platform.c"
 #include "groove.h"
-#include "starter_project.h"
 #include "bassline_wavetable.h"
 
 _Static_assert(FS == BASSLINE_SAMPLE_RATE, "Bassline sample rate");
@@ -624,14 +623,7 @@ static void load_legacy_project(groove_bank_t *bank, groove_bank_t *scratch)
         *bank = *scratch;
         loaded = 1;
     }
-    if (!loaded) {
-        init_bank(bank, 0);
-        _Static_assert(sizeof starter_patterns <= sizeof bank->pattern, "Starter patterns fit in one project");
-        bank->bpm = STARTER_BPM;
-        bank->rat = starter_rat;
-        bank->occupied = STARTER_OCCUPIED;
-        memcpy(bank->pattern, starter_patterns, sizeof starter_patterns);
-    }
+    if (!loaded) init_bank(bank, 0);
 }
 
 static uint32_t project_exists(uint32_t project)
